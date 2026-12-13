@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>NIGHT CLUB</title>
+<meta name="claude:search" content="بازی کارتل‌سازی خیالی فارسی با گاوصندوق رمزی هر چند ساعت و اقتصاد مجازی: کسب درآمد، کاشت و برداشت، فروشگاه، بازار پویا، بانک، سطح و مأموریت و رتبه‌بندی. تم مشکی و طلایی برای موبایل. شبیه بازی‌های مدیریتی تلگرامی.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>window.NC_API=location.origin</script>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&family=Limelight&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0907;--card:#17140f;--line:#3a3018;--gold:#e5b94a;--gold2:#a8801f;--tx:#f3ead2;--mu:#9a8e6e;--ok:#6fcf7f;--bad:#e8695c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,sans-serif;padding-bottom:78px}
+#hd{position:relative;padding:14px 16px 10px;border-bottom:1px solid var(--line);background:linear-gradient(#1a1508,var(--bg))}
+.logo{font-family:Limelight,Georgia,serif;font-weight:400;letter-spacing:5px;color:var(--gold);font-size:24px;direction:ltr;text-align:center}
+.nc{font-size:34px;font-weight:900;text-align:center;direction:ltr;margin:2px 0}
+.lv{font-size:12px;color:var(--mu);text-align:center}
+.bar{height:6px;background:#2a2314;border-radius:3px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+main{padding:14px;max-width:560px;margin:auto}
+h2{font-size:16px;margin:4px 0 10px;color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.big{width:100%;padding:18px;font-size:19px;font-weight:900;border-radius:16px;border:0;background:linear-gradient(var(--gold),var(--gold2));color:#1a1405;font-family:inherit}
+button{font-family:inherit}
+.b{padding:8px 12px;border-radius:10px;border:1px solid var(--gold2);background:#221b0b;color:var(--gold);font-size:13px;font-weight:700}
+.b:disabled,.big:disabled{opacity:.4}
+.b:focus-visible,.big:focus-visible,input:focus-visible,nav button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.mu{color:var(--mu);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.plot{aspect-ratio:1;border-radius:14px;border:1px dashed var(--gold2);background:#120f08;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px;color:var(--tx);font-family:inherit}
+.plot.rdy{border-style:solid;background:#2a2108}
+.plot small{font-size:12px;color:var(--mu)}
+.chip{padding:7px 11px;border-radius:20px;border:1px solid var(--line);background:#120f08;color:var(--tx);font-size:13px}
+.chip.on{border-color:var(--gold);color:var(--gold)}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0f0c06;color:var(--tx);font-family:inherit;font-size:16px}
+nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:#0f0c06;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;background:none;border:0;color:var(--mu);font-size:10px;padding:4px 0}
+nav button span{display:block;font-size:20px}
+nav button.on{color:var(--gold)}
+#toast{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--gold);color:#1a1405;padding:9px 16px;border-radius:20px;font-weight:700;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;max-width:90%;text-align:center}
+#toast.show{opacity:1}
+.av{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--gold2)}#snd{position:absolute;top:10px;left:12px;background:none;border:0;font-size:20px;color:var(--gold)}.up{color:var(--ok)}.dn{color:var(--bad)}
+.me{border-color:var(--gold)}
+</style>
+</head>
+<body>
+<div id="hd"></div>
+<main id="main"></main>
+<nav id="nav"></nav>
+<div id="toast"></div>
+<script>
+var $=function(s){return document.querySelector(s)};
+var CR={wheat:{n:'ماریجوانا',e:'🌿',seed:20,t:30,p:40},tomato:{n:'خشخاش',e:'🌺',seed:50,t:60,p:110},grape:{n:'برگ کوکا',e:'🍃',seed:120,t:120,p:280},rose:{n:'کریستال',e:'💎',seed:300,t:300,p:750}};
+var KEY='nightclub_v1',tab='home',sel='wheat';
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function today(){return new Date().toISOString().slice(0,10)}
+function fresh(){return{name:'بازیکن'+Math.floor(1000+Math.random()*9000),nc:1000,xp:0,lv:1,bank:0,seeds:{wheat:3},store:{},plots:[null,null,null,null],earnLast:0,hist:[],day:'',mis:{earn:0,harv:0,sell:0,cl:[]},daily:'',joined:Date.now(),total:0,sk:{pow:0,spd:0,def:0,loot:0},sp:0,gear:{pick:0,shield:0,bag:0},team:null,raidLast:0}}
+var S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!S.plots)S=fresh();
+S.sk=S.sk||{pow:0,spd:0,def:0,loot:0};S.sp=S.sp||0;S.gear=S.gear||{pick:0,shield:0,bag:0};S.team=S.team||null;S.raidLast=S.raidLast||0;S.safe=S.safe||null;S.safeNext=S.safeNext||0;S.wp=S.wp||0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var P={};for(var k in CR)P[k]=CR[k].p;
+var prev=JSON.parse(JSON.stringify(P));
+setInterval(function(){for(var k in CR){prev[k]=P[k];var b=CR[k].p;var d=(Math.random()-.5)*.12+(b-P[k])/b*.15;P[k]=Math.max(b*.4,Math.min(b*2,Math.round(P[k]*(1+d))))}if(tab==='market')R()},15000);
+function fmt(n){return Math.floor(n).toLocaleString('en-US')}
+var AC,MUTE=false;try{MUTE=localStorage.getItem('nc_mute')==='1'}catch(e){}
+function tone(f,d,t0,ty,v){if(MUTE)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(t0||0);o.type=ty||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v||.12,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+function sfx(k){if(k==='ok'){tone(988,.12,0,'triangle');tone(1319,.25,.09,'triangle')}else if(k==='win'){[523,659,784,1047,1319].forEach(function(f,i){tone(f,.4,i*.09,'triangle',.14)})}else if(k==='bad'){tone(160,.3,0,'sawtooth',.08);tone(110,.4,.13,'sawtooth',.08)}else if(k==='spend'){tone(1568,.08,0,'square',.05);tone(1175,.09,.07,'square',.05);tone(784,.12,.14,'triangle',.09);tone(523,.2,.22,'triangle',.09)}else if(k==='no'){tone(240,.12,0,'square',.05)}else{tone(700,.04,0,'sine',.05)}}
+function setMute(){MUTE=!MUTE;try{localStorage.setItem('nc_mute',MUTE?'1':'0')}catch(e){}R();sfx('ok')}
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('button'))sfx('tick')},true);
+var TGU=null;try{TGU=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user||null}catch(e){}
+if(TGU){S.tg={id:TGU.id,name:[TGU.first_name,TGU.last_name].filter(Boolean).join(' '),un:TGU.username||'',ph:TGU.photo_url||''};S.name=(S.tg.name||S.name).slice(0,16)}
+function toast(t){var k=/^(🎉|🔓|🏆)/.test(t)?'win':/^(❌|🔒|⚠️)/.test(t)?'bad':/(هنوز|موجودی|نداری|نامعتبر|حداکثر|امتیاز|وارد کن|بنویس|ثانیه دیگر|راهنمایی دیگری)/.test(t)?'no':'ok';sfx(k);var e=$('#toast');e.textContent=t;e.className='show';clearTimeout(toast.h);toast.h=setTimeout(function(){e.className=''},2200)}
+function log(t,a){S.hist.unshift({t:t,a:a,d:Date.now()});S.hist=S.hist.slice(0,30)}
+function addXp(n){S.xp+=n;while(S.xp>=S.lv*100){S.xp-=S.lv*100;S.lv++;S.sp++;S.nc+=S.lv*50;toast('🎉 سطح '+S.lv+' شدید! جایزه '+S.lv*50+' NC')}}
+function dayCheck(){if(S.day!==today()){S.day=today();S.mis={earn:0,harv:0,sell:0,cl:[]}}}
+dayCheck();
+function cd(){return Math.max(15,30-S.sk.spd)*1000}
+function mult(){return 1+S.sk.pow*.1+S.gear.pick*.15}
+function earn(){var l=S.earnLast+cd()-Date.now();if(l>0)return toast('هنوز '+Math.ceil(l/1000)+' ثانیه مانده');var g=Math.round((20+S.lv*5+Math.floor(Math.random()*15))*mult());S.nc+=g;S.total+=g;S.earnLast=Date.now();S.mis.earn++;addXp(10);var tm='';if(S.team&&++S.team.prog>=S.team.goal){S.team.prog=0;S.nc+=500;addXp(60);tm=' · 🏆 جایزه تیم +500'}log('کنده‌کاری',g);save();R();toast('+'+g+' NC'+tm)}
+function setSel(c){sel=c;R()}
+function plot(i){var p=S.plots[i];if(!p){if(!(S.seeds[sel]>0))return toast('بذر '+CR[sel].n+' نداری؛ از فروشگاه بخر');S.seeds[sel]--;S.plots[i]={c:sel,at:Date.now()+CR[sel].t*1000};save();return R()}
+if(Date.now()<p.at)return toast('هنوز آماده نیست');S.store[p.c]=(S.store[p.c]||0)+1;S.plots[i]=null;S.mis.harv++;addXp(15);save();R();toast('برداشت شد: '+CR[p.c].e)}
+function buySeed(c){var x=CR[c];if(S.nc<x.seed)return toast('موجودی کافی نیست');S.nc-=x.seed;S.seeds[c]=(S.seeds[c]||0)+1;log('خرید بذر '+x.n,-x.seed);save();R()}
+function buyPlot(){var c=400*S.plots.length;if(S.plots.length>=9)return;if(S.nc<c)return toast('موجودی کافی نیست');S.nc-=c;S.plots.push(null);log('خرید قطعه زمین',-c);addXp(30);save();R()}
+function sell(c,all){var n=all?(S.store[c]||0):Math.min(1,S.store[c]||0);if(!n)return toast('محصولی در انبار نیست');var g=P[c]*n;S.nc+=g;S.total+=g;S.store[c]-=n;P[c]=Math.max(CR[c].p*.4,Math.round(P[c]*(1-.04*n)));S.mis.sell++;addXp(5*n);log('فروش '+n+' '+CR[c].n,g);save();R();toast('+'+fmt(g)+' NC')}
+function amt(){var v=parseInt($('#amt').value,10);return v>0?v:0}
+function dep(){var a=amt();if(!a||a>S.nc)return toast('مقدار نامعتبر یا موجودی ناکافی');S.nc-=a;S.bank+=a;log('واریز به بانک',-a);save();R()}
+function wd(){var a=amt();if(!a||a>S.bank)return toast('مقدار نامعتبر یا موجودی بانک ناکافی');S.bank-=a;S.nc+=a;log('برداشت از بانک',a);save();R()}
+function xfer(){var a=amt(),u=$('#to').value.trim();if(!u)return toast('نام کاربری گیرنده را بنویس');if(!a||a>S.bank)return toast('مقدار نامعتبر یا موجودی بانک ناکافی');S.bank-=a;log('انتقال به '+u,-a);save();R();toast('منتقل شد')}
+var MS=[{id:'earn',t:'۳ بار کسب درآمد',k:'earn',n:3,r:150},{id:'harv',t:'برداشت ۳ محصول',k:'harv',n:3,r:250},{id:'sell',t:'۲ معامله در بازار',k:'sell',n:2,r:200}];
+function claim(id){var m=MS.filter(function(x){return x.id===id})[0];if(S.mis[m.k]<m.n||S.mis.cl.indexOf(id)>-1)return;S.mis.cl.push(id);S.nc+=m.r;addXp(40);save();R();toast('+'+m.r+' NC')}
+function daily(){if(S.daily===today())return;S.daily=today();var g=100+S.lv*20;S.nc+=g;addXp(20);log('جایزه روزانه',g);save();R();toast('جایزه روزانه: '+g+' NC')}
+function rename(v){v=v.trim().slice(0,16);if(v){S.name=v;save()}}
+function reset(){if(!S.rs){S.rs=1;R();return toast('برای تأیید دوباره بزن')}S=fresh();save();R()}
+var BOTS=[['Shadow',52000],['Vegas',31000],['Neon',18500],['DJ_Rex',9800],['Lady_G',4200],['Rookie',1700]];
+function sec(ms){var s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+var V={
+home:function(){var l=S.earnLast+cd()-Date.now();var h='<button class="big" onclick="earn()" '+(l>0?'disabled':'')+'>⛏️ کنده‌کاری'+(l>0?' ('+Math.ceil(l/1000)+')':'')+'</button>';
+h+=safeCard();h+='<div class="card" style="margin-top:12px"><div class="row"><b>🎁 جایزه روزانه</b><button class="b" onclick="daily()" '+(S.daily===today()?'disabled':'')+'>'+(S.daily===today()?'دریافت شد':'دریافت')+'</button></div></div><h2>🎯 مأموریت‌های امروز</h2>';
+MS.forEach(function(m){var v=Math.min(S.mis[m.k],m.n),done=S.mis.cl.indexOf(m.id)>-1;h+='<div class="card"><div class="row"><div>'+m.t+'<div class="mu">'+v+' از '+m.n+' · جایزه '+m.r+' NC</div></div><button class="b" onclick="claim(\''+m.id+'\')" '+(done||v<m.n?'disabled':'')+'>'+(done?'✓':'دریافت')+'</button></div></div>'});return h},
+farm:function(){var h='<h2>🌱 مزرعه‌های مخفی</h2><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">';
+for(var c in CR)h+='<button class="chip '+(c===sel?'on':'')+'" onclick="setSel(\''+c+'\')">'+CR[c].e+' '+CR[c].n+' ×'+(S.seeds[c]||0)+'</button>';h+='</div><div class="grid">';
+S.plots.forEach(function(p,i){var r=p&&Date.now()>=p.at;h+='<button class="plot '+(r?'rdy':'')+'" onclick="plot('+i+')">'+(p?CR[p.c].e+'<small>'+(r?'آماده برداشت':sec(p.at-Date.now()))+'</small>':'<small>+ کاشت '+CR[sel].e+'</small>')+'</button>'});
+h+='</div><h2 style="margin-top:16px">📦 انبار</h2><div class="card">';var any=0;for(var c in CR)if(S.store[c]>0){any=1;h+='<span class="chip">'+CR[c].e+' '+S.store[c]+'</span> '}h+=any?'':'<span class="mu">خالی است. بکار و برداشت کن.</span>';return h+'</div>'},
+shop:function(){var h='<h2>🛒 محموله‌ها</h2>';for(var c in CR){var x=CR[c];h+='<div class="card row"><div>'+x.e+' <b>'+x.n+'</b><div class="mu">رشد '+sec(x.t*1000)+' · قیمت '+x.seed+' NC</div></div><button class="b" onclick="buySeed(\''+c+'\')">خرید</button></div>'}
+var cost=400*S.plots.length;return h+'<h2>⬆️ ارتقا</h2><div class="card row"><div>قطعه زمین جدید<div class="mu">'+S.plots.length+' از ۹ · '+(S.plots.length>=9?'حداکثر':fmt(cost)+' NC')+'</div></div><button class="b" onclick="buyPlot()" '+(S.plots.length>=9?'disabled':'')+'>خرید</button></div>'},
+market:function(){var h='<h2>📊 بازار زنده</h2><div class="mu" style="margin-bottom:8px">قیمت‌ها با عرضه و تقاضا تغییر می‌کنند؛ فروش زیاد قیمت را پایین می‌آورد.</div>';
+for(var c in CR){var d=P[c]-prev[c],n=S.store[c]||0;h+='<div class="card"><div class="row"><div>'+CR[c].e+' <b>'+CR[c].n+'</b> <span class="'+(d>=0?'up':'dn')+'">'+(d>=0?'▲':'▼')+'</span><div class="mu">موجود: '+n+'</div></div><b style="direction:ltr">'+fmt(P[c])+' NC</b></div><div class="row" style="margin-top:8px"><button class="b" style="flex:1" onclick="sell(\''+c+'\',0)">فروش ۱</button><button class="b" style="flex:1" onclick="sell(\''+c+'\',1)">فروش همه</button></div></div>'}return h},
+bank:function(){var h='<h2>🏦 بانک</h2><div class="card"><div class="mu">شماره حساب: NC-'+(S.joined%1000000)+'</div><div class="nc" style="font-size:26px">'+fmt(S.bank)+' NC</div><input id="amt" type="number" inputmode="numeric" placeholder="مقدار" style="margin-bottom:8px"><div class="row"><button class="b" style="flex:1" onclick="dep()">واریز</button><button class="b" style="flex:1" onclick="wd()">برداشت</button></div><input id="to" placeholder="انتقال: نام کاربری گیرنده" style="margin:8px 0"><button class="b" style="width:100%" onclick="xfer()">انتقال از بانک</button></div><h2>تاریخچه</h2>';
+if(!S.hist.length)h+='<div class="mu">هنوز تراکنشی نیست.</div>';S.hist.slice(0,12).forEach(function(x){var t=new Date(x.d);h+='<div class="card row"><div>'+esc(x.t)+'<div class="mu">'+t.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})+'</div></div><b class="'+(x.a>=0?'up':'dn')+'" style="direction:ltr">'+(x.a>=0?'+':'')+fmt(x.a)+'</b></div>'});return h},
+rank:function(){var w=S.nc+S.bank,L=BW.map(function(b){return{n:b.n,w:b.w}});L.push({n:S.name,w:w,me:1});L.sort(function(a,b){return b.w-a.w});
+var h='<h2>🏆 ثروتمندترین‌ها</h2>';L.forEach(function(x,i){h+='<div class="card row '+(x.me?'me':'')+'"><div>'+(i+1)+'. '+esc(x.n)+'</div><b style="direction:ltr">'+fmt(x.w)+'</b></div>'});
+return h+'<h2>👤 پروفایل</h2><div class="card"><input value="'+esc(S.name)+'" maxlength="16" onchange="rename(this.value);R()" aria-label="نام"><div class="mu" style="margin-top:8px">سطح '+S.lv+' · کل درآمد '+fmt(S.total)+' NC · عضویت از '+new Date(S.joined).toLocaleDateString('fa-IR')+'</div></div><button class="b" style="width:100%" onclick="reset()">'+(S.rs?'مطمئنی؟ دوباره بزن':'شروع مجدد بازی')+'</button>'}
+};
+var SAFE_CD=3*3600*1000;
+function hms(ms){var s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/3600)+':'+('0'+Math.floor(s%3600/60)).slice(-2)+':'+('0'+s%60).slice(-2)}
+function genCode(){var a=[];while(a.length<3){var d=Math.floor(Math.random()*10);if(a.indexOf(d)<0)a.push(d)}return a.join('')}
+function safeCard(){var h='<div class="card" style="margin-top:12px"><b>🔐 گاوصندوق کارتل</b>';
+if(Date.now()<S.safeNext){h+='<div class="mu">گاوصندوق بعدی تا '+hms(S.safeNext-Date.now())+' دیگر پیدا می‌شود</div>'}
+else{ensureSafe();var g=S.safe.g;h+='<div class="mu">کد ۳ رقمی با ارقام متفاوت. ✅ رقم درست در جای درست · 🟡 رقم درست در جای غلط. '+(6-g.length)+' فرصت مانده. جایزه '+fmt(800+S.lv*200)+' NC</div>';g.forEach(function(x){h+='<div class="row" style="margin-top:6px"><b style="direction:ltr">'+x[0]+'</b><span>✅ '+x[1]+' · 🟡 '+x[2]+'</span></div>'});S.safe.h.forEach(function(x){h+='<div class="mu" style="margin-top:6px">💡 '+x+'</div>'});h+='<div class="row" style="margin-top:8px"><button class="b" onclick="hint()">💡 راهنما (۱۰۰ NC)</button></div><div class="row" style="margin-top:8px"><input id="sc" inputmode="numeric" maxlength="3" placeholder="۳ رقم" style="flex:1"><button class="b" onclick="guess()">امتحان</button></div>'}return h+'</div>'}
+function ensureSafe(){if(!S.safe||Date.now()>S.safe.exp){var c;do{c=genCode()}while(c===S.lastCode);S.lastCode=c;S.safe={code:c,g:[],h:[],exp:Date.now()+SAFE_CD}}}
+function hint(){ensureSafe();if(S.safe.h.length>=3)return toast('راهنمایی دیگری نداری');if(S.nc<100)return toast('موجودی کافی نیست');var c=S.safe.code.split('').map(Number),H=['مجموع ارقام کد '+c.reduce(function(a,b){return a+b},0)+' است','رقم اول '+(c[0]%2?'فرد':'زوج')+' است','بزرگ‌ترین رقم '+Math.max.apply(0,c)+' است'];S.nc-=100;S.safe.h.push(H[S.safe.h.length]);save();R()}
+function guess(){var v=($('#sc').value||'').trim().replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)});if(!/^\d{3}$/.test(v))return toast('یک کد ۳ رقمی وارد کن');
+ensureSafe();var c=S.safe.code,ex=0,ms=0;for(var i=0;i<3;i++){if(v[i]===c[i])ex++;else if(c.indexOf(v[i])>-1)ms++}S.safe.g.push([v,ex,ms]);
+if(ex===3){var r=800+S.lv*200;S.nc+=r;S.total+=r;addXp(100);log('گاوصندوق باز شد',r);S.safe=null;S.safeNext=Date.now()+SAFE_CD;save();R();return toast('🔓 باز شد! +'+fmt(r)+' NC')}
+if(S.safe.g.length>=6){S.safe=null;S.safeNext=Date.now()+SAFE_CD;save();R();return toast('🔒 قفل شد؛ کد '+c+' بود')}save();R()}
+function title(){return['قاچاقچی تازه‌کار','دلال','سرپرست باند','کارتل‌دار','پادشاه کارتل'][Math.min(4,Math.floor(S.lv/3))]}
+function title_old(){return['تازه‌وارد','مشتری ویژه','VIP','مدیر شب','سلطان شب'][Math.min(4,Math.floor(S.lv/3))]}
+var BW=BOTS.map(function(b,i){return{n:b[0],w:b[1],p:[9,7,5,4,2,1][i]}});
+function raid(i){var l=S.raidLast+60000-Date.now();if(l>0)return toast('حمله بعدی تا '+Math.ceil(l/1000)+' ثانیه دیگر');var b=BW[i];S.raidLast=Date.now();var ch=Math.max(.15,Math.min(.85,.5+S.sk.pow*.05+S.wp*.05+S.lv*.01-b.p*.04));
+if(Math.random()<ch){var g=Math.min(Math.round(b.w*(.05+Math.random()*.07)*(1+S.sk.loot*.1+S.gear.bag*.1)),300+S.lv*100);b.w-=g;S.nc+=g;S.total+=g;addXp(25);log('غارت از '+b.n,g);toast('✅ موفق! +'+fmt(g)+' NC')}
+else{var x=Math.min(50,Math.round(S.nc*.03));S.nc-=x;log('شکست از '+b.n,-x);toast('❌ شکست خوردی: -'+x+' NC')}save();R()}
+setInterval(function(){BW.forEach(function(b,i){b.w=Math.min(BOTS[i][1],Math.round(b.w*1.03))});if(false){var b=BW[Math.floor(Math.random()*BW.length)],r=Math.min(.7,S.sk.def*.08+S.gear.shield*.1),x=Math.round(S.nc*.04*(1-r));S.nc-=x;log('حمله '+b.n,-x);save();toast('⚠️ '+b.n+' به تو حمله کرد: -'+x+' NC');if(tab!=='bank'&&tab!=='team')R()}},90000);
+var BT=[['Los Lobos',['Neon','Vegas']],['Casa Roja',['Lady_G','DJ_Rex']],['Black Cobra',['Shadow','Rookie']]];
+function mkTeam(){var n=$('#tn').value.trim().slice(0,16);if(!n)return toast('نام تیم را بنویس');if(S.nc<500)return toast('ساخت تیم ۵۰۰ NC هزینه دارد');S.nc-=500;S.team={name:n,members:[],prog:0,goal:20};log('ساخت تیم',-500);save();R()}
+function joinTeam(i){S.team={name:BT[i][0],members:BT[i][1].slice(),prog:0,goal:20};save();R()}
+function leave(){S.team=null;save();R()}
+V.team=function(){var h='<h2>⚔️ رقابت</h2><div class="mu" style="margin-bottom:8px">هر ۶۰ ثانیه یک حمله. شانس به قدرت، سطح و حریف بستگی دارد.</div>';
+BW.forEach(function(b,i){h+='<div class="card row"><div>'+esc(b.n)+'<div class="mu">ثروت '+fmt(b.w)+' · قدرت '+b.p+'</div></div><button class="b" onclick="raid('+i+')">حمله</button></div>'});
+h+='<h2>👥 کارتل من</h2>';
+if(S.team){var t=S.team;h+='<div class="card"><b>'+esc(t.name)+'</b><div class="mu">اعضا: '+esc([S.name].concat(t.members).join('، '))+'</div><div class="mu" style="margin-top:6px">مأموریت تیمی: کنده‌کاری '+t.prog+' از '+t.goal+' · جایزه 500 NC</div><div class="bar"><i style="width:'+t.prog/t.goal*100+'%"></i></div><button class="b" style="margin-top:8px" onclick="leave()">خروج از تیم</button></div>'}
+else{h+='<div class="card"><input id="tn" placeholder="نام تیم جدید (۵۰۰ NC)" maxlength="16" style="margin-bottom:8px"><button class="b" style="width:100%" onclick="mkTeam()">ساخت تیم</button></div>';BT.forEach(function(t,i){h+='<div class="card row"><div>'+t[0]+'<div class="mu">'+t[1].length+' عضو</div></div><button class="b" onclick="joinTeam('+i+')">عضویت</button></div>'})}return h};
+var API=window.NC_API||'',ONL=[];
+function api(p,b){return fetch(API+p,{method:'POST',headers:{'Content-Type':'application/json','X-Init':(window.Telegram&&Telegram.WebApp.initData)||''},body:JSON.stringify(b||{})}).then(function(r){return r.json()})}
+function snap(){return{nc:S.nc,bank:S.bank,lv:S.lv,sk:S.sk,gear:S.gear,wp:S.wp,total:S.total}}
+function sync(){if(!API)return;api('/api/sync',snap()).then(function(d){var ev=d.events||[];ev.forEach(function(e){var dl=e.delta!==undefined?e.delta:-e.loss;S.nc=Math.max(0,S.nc+dl);log(e.msg||('حمله '+e.by),dl);toast(e.msg||('⚠️ '+e.by+' به تو حمله کرد: -'+fmt(e.loss)+' NC'))});ONL=d.players||[];HS=d.heists||[];CT=d.cartel||null;CL=d.cartels||[];save();if(document.activeElement.tagName!=='INPUT'||ev.length)R()}).catch(function(){})}
+if(API){setInterval(sync,8000);setTimeout(sync,500)}
+function raidOn(id){var l=S.raidLast+60000-Date.now();if(l>0)return toast('حمله بعدی تا '+Math.ceil(l/1000)+' ثانیه دیگر');S.raidLast=Date.now();var b=snap();b.target=id;api('/api/raid',b).then(function(d){if(d.err)return toast(d.err);if(d.ok){S.nc+=d.gain;S.total+=d.gain;addXp(25);log('غارت از '+d.name,d.gain);toast('✅ موفق! +'+fmt(d.gain)+' NC')}else{S.nc=Math.max(0,S.nc-d.loss);log('شکست از '+d.name,-d.loss);toast('❌ شکست خوردی: -'+fmt(d.loss)+' NC')}save();R();sync()}).catch(function(){toast('اتصال به سرور برقرار نیست')})}
+var _t=V.team;V.team=function(){if(!API)return _t();var t=_t(),h='<h2>⚔️ بازیکنان آنلاین</h2>',me=S.tg?S.tg.id:0;ONL.filter(function(p){return p.id!==me}).forEach(function(p){h+='<div class="card row"><div style="display:flex;gap:10px;align-items:center">'+(p.ph?'<img class="av" src="'+esc(p.ph)+'" alt="">':'')+'<div>'+esc(p.name)+'<div class="mu" style="direction:ltr;text-align:right">'+(p.un?'@'+esc(p.un)+' · ':'')+'LV '+p.lv+' · '+fmt(p.w)+' NC</div></div></div><button class="b" onclick="raidOn('+p.id+')">حمله</button></div>'});if(!ONL.length)h+='<div class="mu">هنوز بازیکن دیگری آنلاین نیست.</div>';return h+t.slice(t.indexOf('<h2>👥'))};
+var SK=[['pow','قدرت','درآمد و شانس حمله'],['spd','سرعت','کاهش زمان انتظار کنده‌کاری'],['def','دفاع','کاهش خسارت حمله‌ها'],['loot','غارت','سود بیشتر از حمله']];
+var GR=[['pick','⛏️ کلنگ طلایی','+۱۵٪ درآمد'],['shield','🛡️ سپر شب','کاهش خسارت حمله'],['bag','🎒 کیف VIP','سود حمله بیشتر']];
+function upSk(k){if(S.sp<1)return toast('امتیاز مهارت نداری');if(k==='spd'&&S.sk.spd>=15)return toast('حداکثر سطح');S.sk[k]++;S.sp--;save();R()}
+function upGr(k){var c=300*Math.pow(2,S.gear[k]);if(S.gear[k]>=5)return toast('حداکثر سطح');if(S.nc<c)return toast('موجودی کافی نیست');S.nc-=c;S.gear[k]++;log('ارتقای تجهیزات',-c);addXp(30);save();R()}
+function tgCard(){if(!S.tg)return'';var t=S.tg;return'<div class="card row"><div style="display:flex;gap:10px;align-items:center">'+(t.ph?'<img class="av" src="'+esc(t.ph)+'" alt="">':'<div class="av" style="display:grid;place-items:center">👤</div>')+'<div><b>'+esc(t.name)+'</b><div class="mu" style="direction:ltr;text-align:right">'+(t.un?'@'+esc(t.un)+' · ':'')+'ID '+t.id+'</div></div></div><span class="mu">تلگرام ✓</span></div>'}
+var _r=V.rank;V.rank=function(){var h=tgCard()+_r()+'<h2>⭐ مهارت‌ها <span class="mu">(امتیاز: '+S.sp+')</span></h2>';SK.forEach(function(s){h+='<div class="card row"><div>'+s[1]+' · سطح '+S.sk[s[0]]+'<div class="mu">'+s[2]+'</div></div><button class="b" onclick="upSk(\''+s[0]+'\')">+</button></div>'});h+='<h2>🧰 تجهیزات</h2>';GR.forEach(function(g){var v=S.gear[g[0]];h+='<div class="card row"><div>'+g[1]+' · سطح '+v+'<div class="mu">'+g[2]+' · '+(v>=5?'حداکثر':'ارتقا '+fmt(300*Math.pow(2,v))+' NC')+'</div></div><button class="b" onclick="upGr(\''+g[0]+'\')">ارتقا</button></div>'});return h};
+var HS=[],CT=null,CL=[];
+function act(p,b,ok){api(p,b||{}).then(function(d){if(d.err)return toast(d.err);if(ok)ok(d);save();sync()}).catch(function(){toast('اتصال به سرور برقرار نیست')})}
+function rnd(){var me=S.tg?S.tg.id:0,c=ONL.filter(function(p){return p.id!==me});if(!c.length)return toast('بازیکنی آنلاین نیست');raidOn(c[Math.floor(Math.random()*c.length)].id)}
+function atkId(){var v=$('#tid').value.trim();if(!v)return toast('ID یا یوزرنیم هدف را بنویس');raidOn(v)}
+function hCreate(){act('/api/heist/create')}
+function hJoin(id){act('/api/heist/join',{id:id})}
+function hStart(id){var b=snap();b.id=id;act('/api/heist/start',b)}
+function cMk(){var n=$('#cn').value.trim();if(!n)return toast('نام کارتل را بنویس');if(S.nc<500)return toast('ساخت کارتل 500 NC هزینه دارد');var b=snap();b.name=n;act('/api/cartel/create',b,function(){S.nc-=500;log('ساخت کارتل',-500);sfx('spend')})}
+function cJoin(i){act('/api/cartel/join',{name:CL[i].name})}
+function cLeave(){act('/api/cartel/leave')}
+var WPN=[['🔪 چاقو',400],['🔫 تپانچه',1500],['💥 شاتگان',5000]];
+function buyWp(){var w=S.wp;if(w>=3)return toast('حداکثر سطح');var c=WPN[w][1];if(S.nc<c)return toast('موجودی کافی نیست');S.nc-=c;S.wp++;log('خرید '+WPN[w][0],-c);addXp(30);save();R()}
+var _s=V.shop;V.shop=function(){var w=S.wp;return _s()+'<h2>🔫 اسلحه‌فروشی</h2><div class="card row"><div>'+(w?WPN[w-1][0]:'بدون سلاح')+'<div class="mu">+'+w*5+'٪ شانس در حمله و سرقت'+(w>=3?' · حداکثر':' · بعدی: '+WPN[w][0]+' '+fmt(WPN[w][1])+' NC')+'</div></div><button class="b" onclick="buyWp()" '+(w>=3?'disabled':'')+'>خرید</button></div>'};
+function onlineView(){var me=S.tg?S.tg.id:0,h='<h2>⚔️ حمله</h2><div class="card"><button class="big" style="font-size:16px;padding:12px" onclick="rnd()">🎲 حمله به بازیکن تصادفی</button><div class="row" style="margin-top:8px"><input id="tid" placeholder="ID یا @یوزرنیم هدف" style="flex:1"><button class="b" onclick="atkId()">حمله</button></div></div>';
+ONL.filter(function(p){return p.id!==me}).forEach(function(p){h+='<div class="card row"><div style="display:flex;gap:10px;align-items:center">'+(p.ph?'<img class="av" src="'+esc(p.ph)+'" alt="">':'')+'<div>'+esc(p.name)+'<div class="mu" style="direction:ltr;text-align:right">'+(p.un?'@'+esc(p.un)+' · ':'')+'LV '+p.lv+' · '+fmt(p.w)+' NC</div></div></div><button class="b" onclick="raidOn('+p.id+')">حمله</button></div>'});
+if(!ONL.length)h+='<div class="mu">هنوز بازیکن دیگری آنلاین نیست.</div>';
+h+='<h2>🏦 سرقت از بانک</h2><div class="mu" style="margin-bottom:8px">حداقل ۲ نفر لازم است. شانس به قدرت، سلاح و سطح اعضا بستگی دارد و غنیمت بین همه تقسیم می‌شود.</div>';
+var mine=HS.filter(function(x){return x.joined});
+HS.forEach(function(x){h+='<div class="card row"><div>لابی '+esc(x.owner)+'<div class="mu">'+esc(x.members.join('، '))+'</div></div>'+(x.joined?(x.mine?'<button class="b" onclick="hStart('+x.id+')">شروع</button>':'<span class="mu">منتظر شروع</span>'):(mine.length?'':'<button class="b" onclick="hJoin('+x.id+')">ورود</button>'))+'</div>'});
+if(!mine.length)h+='<button class="b" style="width:100%" onclick="hCreate()">+ ساخت لابی سرقت</button>';
+h+='<h2>👥 کارتل</h2>';
+if(CT)h+='<div class="card"><b>'+esc(CT.name)+'</b><div class="mu">'+esc(CT.members.join('، '))+'</div><button class="b" style="margin-top:8px" onclick="cLeave()">خروج از کارتل</button></div>';
+else{h+='<div class="card"><input id="cn" placeholder="نام کارتل جدید (500 NC)" maxlength="20" style="margin-bottom:8px"><button class="b" style="width:100%" onclick="cMk()">ساخت کارتل</button></div>';CL.forEach(function(c,i){h+='<div class="card row"><div>'+esc(c.name)+'<div class="mu">'+c.n+' عضو</div></div><button class="b" onclick="cJoin('+i+')">عضویت</button></div>'})}
+return h}
+var _t2=V.team;V.team=function(){return API?onlineView():_t2()};
+['buySeed','buyPlot','upGr','hint','mkTeam','buyWp'].forEach(function(n){var f=window[n];window[n]=function(){var b=S.nc,r=f.apply(this,arguments);if(S.nc<b)sfx('spend');return r}});
+var TABS=[['home','⛏️','کنده‌کاری'],['farm','🌱','زمین'],['shop','🛒','فروشگاه'],['market','📈','بازار'],['bank','🏦','بانک'],['team','👥','کارتل'],['rank','👤','پروفایل']];
+function go(t){tab=t;S.rs=0;R()}
+function R(){$('#hd').innerHTML='<button id="snd" onclick="setMute()" aria-label="صدا">'+(MUTE?'🔇':'🔊')+'</button><div class="logo">NIGHT CLUB</div><div class="nc">'+fmt(S.nc)+' NC</div><div class="lv">'+title()+' · LEVEL '+S.lv+' · XP '+S.xp+' / '+S.lv*100+'</div><div class="bar"><i style="width:'+S.xp/(S.lv*100)*100+'%"></i></div>';
+$('#main').innerHTML=V[tab]();$('#nav').innerHTML=TABS.map(function(t){return'<button class="'+(t[0]===tab?'on':'')+'" onclick="go(\''+t[0]+'\')"><span>'+t[1]+'</span>'+t[2]+'</button>'}).join('')}
+setInterval(function(){if((tab==='home'||tab==='farm')&&document.activeElement.tagName!=='INPUT')R()},1000);
+try{var tg=Telegram.WebApp;tg.ready();tg.expand();tg.setHeaderColor('#0a0907');tg.setBackgroundColor('#0a0907');if(S.tg)toast('👋 '+S.tg.name+(S.tg.un?' (@'+S.tg.un+')':'')+' · ID '+S.tg.id)}catch(e){}
+R();
+</script>
+</body>
+</html>
